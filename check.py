@@ -153,7 +153,8 @@ def check_once():
         pass
     print(clipboard_content)
     #----------------------------------------------------------------------------------------------------
-    order, code = {batch_text,clipboard_content}
+    order = batch_text
+    code = clipboard_content
 
     # Create the order message
     order_message = "这是题目的要求，判断宽松一些，忽略逻辑问题，只看结果，数据范围较小" + order + "下面是代码" + code + "判断代码是否符合要求，只输出两个字通过或者三个字不通过，然后给出原因"
@@ -168,10 +169,10 @@ def check_once():
     response = call_dashscope_api(messages)
     time.sleep(0.5)
 
-    driver.minimize_window()
+    # driver.minimize_window()
     string1, string2 = response.split('\n', 1)
-    string1, string2 = modify_string_pysimplegui(string1, string2)
-    driver.maximize_window()
+    string1, string2 = modify_string_pysimplegui(string1, string2, code)
+    # driver.maximize_window()
 
     time.sleep(0.5)
 
